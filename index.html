@@ -900,6 +900,8 @@ html[lang="zh"] .bold p,html[lang="zh"] .bl{font-family:"Noto Sans SC",sans-seri
 .bar.aside .bar-r{transform:translateY(calc(100% + 30px));opacity:0;pointer-events:none}.bar.aside .bar-r>*{pointer-events:none}
 /* the Rasa Club imprint sticks out over the card's top corner: the photo panel leaves room for all of it */
 .cardwrap{padding-top:clamp(58px,7vw,80px)}.rstamp{top:-30px;right:-14px}
+/* "Grab it, go.": the lane is as tall as the drawing plus its words and a little room for the hop, at every width */
+.lane{height:calc(clamp(170px,19vw,280px)*1.19 + clamp(48px,7.4vw,124px) + clamp(20px,3vw,44px) + 44px)}
 /* the last line of the page (the photo credits) sits clear of the floating buttons */
 footer{padding-bottom:112px}
 /* the series band no longer has floating food drawings, so it doesn't need their empty margins on a tablet either */
@@ -912,7 +914,11 @@ footer{padding-bottom:112px}
  .dots{justify-content:flex-start}.dots button{width:30px;height:18px}
  .note{margin-top:16px}
  /* the red series band: less empty red above and below */
- .bold{padding:84px 0 92px}
+ .bold{padding:60px 0 64px;margin-top:28px}
+ /* the menu card and the film strip sit closer to what comes before them */
+ .menu{padding-top:40px;margin-top:0}.broll{padding-top:40px}
+ /* the gaps between sections on a phone: about one thumb-scroll of breathing room, not two */
+ .fav{padding:44px 0 52px}.story{padding:52px 0 60px}.club{padding:60px 0}.lv{margin-top:52px}.k-head{margin-top:56px}.kiosks{padding-bottom:56px}
  .bold p{padding:0 22px;font-size:21px}
  /* favourites: the title on one line, the full-menu button under it */
  .fav-h{flex-wrap:wrap;row-gap:12px;align-items:flex-end}
@@ -930,6 +936,15 @@ footer{padding-bottom:112px}
  footer{padding-bottom:104px}
  .ft{gap:30px}
  .cardwrap{padding-top:50px;padding-right:22px}.rstamp{width:118px;height:118px;top:-24px;right:-8px}
+ /* member levels: each level is a compact row (drawing left, visits and name right), so all three fit in about one screen;
+    the drawing still grows and the frame still warms from Biasa to Kaw Kaw */
+ .tier{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-areas:"i r" "i t" "i p";column-gap:18px;align-items:center;justify-items:start;text-align:left;padding:18px 20px 20px}
+ .tier:nth-child(3),.tier:nth-child(5){padding-top:18px}
+ .tier .dd{grid-area:i;width:64px;height:64px;align-self:center}.tier:nth-child(3) .dd{width:74px;height:74px}.tier:nth-child(5) .dd{width:86px;height:86px}
+ .tier .req{grid-area:r;justify-content:flex-start;margin-top:0}.req b{font-size:46px}.req span{font-size:14px}
+ .tier .t{grid-area:t;margin-top:4px;padding-top:0;border-top:0;min-width:0;font-size:27px}
+ .tier p{grid-area:p;margin-top:4px;max-width:none;font-size:14.5px}
+ .lv-g{gap:2px}.lv-g .ar{height:30px;width:30px}
  /* floating buttons: a little smaller on a phone */
  .bar{gap:10px}.bar-r{gap:10px}.wa-b{width:54px;height:54px}.wa-b svg{width:29px;height:29px}.bar-b{width:52px;height:52px}
 }
