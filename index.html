@@ -902,16 +902,36 @@ html[lang="zh"] .bold p,html[lang="zh"] .bl{font-family:"Noto Sans SC",sans-seri
 .cardwrap{padding-top:clamp(58px,7vw,80px)}.rstamp{top:-30px;right:-14px}
 /* "Grab it, go.": the lane is as tall as the drawing plus its words and a little room for the hop, at every width */
 .lane{height:calc(clamp(170px,19vw,280px)*1.19 + clamp(48px,7.4vw,124px) + clamp(20px,3vw,44px) + 44px)}
+/* a logo never changes shape, whatever room it gets */
+.lg,.sc-h .logo{object-fit:contain}
+/* once the Rasa imprint is inked onto the card, the small RASA CLUB label under it steps back so the two don't overlap */
+.sc-h small{transition:opacity .3s}.scard:has(.rstamp.ink) .sc-h small{opacity:0}
+/* Directions links: the tap area is taller than the words */
+.o a{padding:8px 0;margin:-6px 0 -8px}
 /* the last line of the page (the photo credits) sits clear of the floating buttons */
 footer{padding-bottom:112px}
 /* the series band no longer has floating food drawings, so it doesn't need their empty margins on a tablet either */
-@media (max-width:860px){.bold{padding:104px 0 112px}}
+@media (max-width:860px){.bold{padding:104px 0 112px}
+ /* member levels: each level is a compact row (drawing left, visits and name right), so all three fit in about one screen;
+    the drawing still grows and the frame still warms from Biasa to Kaw Kaw */
+ .tier{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-areas:"i r" "i t" "i p";column-gap:18px;align-items:center;justify-items:start;text-align:left;padding:18px 20px 20px}
+ .tier:nth-child(3),.tier:nth-child(5){padding-top:18px}
+ .tier .dd{grid-area:i;width:64px;height:64px;align-self:center}.tier:nth-child(3) .dd{width:74px;height:74px}.tier:nth-child(5) .dd{width:86px;height:86px}
+ .tier .req{grid-area:r;justify-content:flex-start;margin-top:0}.req b{font-size:46px}.req span{font-size:14px}
+ .tier .t{grid-area:t;margin-top:4px;padding-top:0;border-top:0;min-width:0;font-size:27px}
+ .tier p{grid-area:p;margin-top:4px;max-width:none;font-size:14.5px}
+ .lv-g{gap:2px;max-width:520px}.lv-g .ar{height:30px;width:30px}
+ /* an outlet list with one card per group: the card takes the row instead of half of it */
+ .kl{grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))}
+ /* slider dashes: a finger-tall tap area on touch screens, same look */
+ .dots button{height:36px;margin:-6px 0}
+}
 @media (max-width:640px){
  /* hero: the slide caption gets the full width of the collage, the progress dashes sit under it */
  .cl{margin-bottom:56px}.hero{padding-bottom:20px}
  .cl .slbar{left:5%;right:5%;bottom:-58px;flex-direction:column;align-items:stretch;gap:6px;padding:12px 14px 8px}
  .slbar p{font-size:17px;line-height:1.25}
- .dots{justify-content:flex-start}.dots button{width:30px;height:18px}
+ .dots{justify-content:flex-start}.dots button{width:30px;height:36px;margin:-9px 0}
  .note{margin-top:16px}
  /* the red series band: less empty red above and below */
  .bold{padding:60px 0 64px;margin-top:28px}
@@ -936,15 +956,11 @@ footer{padding-bottom:112px}
  footer{padding-bottom:104px}
  .ft{gap:30px}
  .cardwrap{padding-top:50px;padding-right:22px}.rstamp{width:118px;height:118px;top:-24px;right:-8px}
- /* member levels: each level is a compact row (drawing left, visits and name right), so all three fit in about one screen;
-    the drawing still grows and the frame still warms from Biasa to Kaw Kaw */
- .tier{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-areas:"i r" "i t" "i p";column-gap:18px;align-items:center;justify-items:start;text-align:left;padding:18px 20px 20px}
- .tier:nth-child(3),.tier:nth-child(5){padding-top:18px}
- .tier .dd{grid-area:i;width:64px;height:64px;align-self:center}.tier:nth-child(3) .dd{width:74px;height:74px}.tier:nth-child(5) .dd{width:86px;height:86px}
- .tier .req{grid-area:r;justify-content:flex-start;margin-top:0}.req b{font-size:46px}.req span{font-size:14px}
- .tier .t{grid-area:t;margin-top:4px;padding-top:0;border-top:0;min-width:0;font-size:27px}
- .tier p{grid-area:p;margin-top:4px;max-width:none;font-size:14.5px}
- .lv-g{gap:2px}.lv-g .ar{height:30px;width:30px}
+ /* stamp card: the ten cups sit in two rows of five, big enough to tap (the card says "tap the next cup") */
+ .cups{grid-template-columns:repeat(5,minmax(0,1fr));gap:10px 12px;max-width:290px}
+ .cups i{position:relative}.cups i::after{content:"";position:absolute;inset:-6px}
+ /* the three values: the word on top, its line under it at full width */
+ .val{grid-template-columns:minmax(0,1fr);gap:4px;padding:16px 4px}
  /* floating buttons: a little smaller on a phone */
  .bar{gap:10px}.bar-r{gap:10px}.wa-b{width:54px;height:54px}.wa-b svg{width:29px;height:29px}.bar-b{width:52px;height:52px}
 }
@@ -962,9 +978,24 @@ footer{padding-bottom:112px}
 @media (max-width:380px){
  .wrap{padding:0 14px}
  .h2{font-size:34px}
- .fav-h h2{font-size:27px}
- .tabs a,html[lang="zh"] .tabs a{font-size:13px;padding:8px 4px}.nav.stack .tabs{padding:3px}
+ .fav-h h2{font-size:clamp(22px,8.2vw,27px)}.fav-h .dd{width:38px;height:38px}
+ .tabs a,html[lang="zh"] .tabs a{font-size:13px;padding:10px 4px}.nav.stack .tabs{padding:3px}
  .bold p{font-size:19px}
+}
+/* 340 px and under: the header row keeps the logo its true shape (smaller logo, slimmer language switch and join button);
+   the stamp card, its imprint and the member levels are scaled to the narrow card */
+@media (max-width:340px){
+ .nav .wrap{column-gap:10px}.nav .logo{height:32px}.nav .btn{padding:0 10px}
+ .nav .xl button,.nav .xl i{width:34px}.nav .xl i{transform:translateX(calc(var(--v,0)*34px))}
+ .scard{padding:20px 18px}.rstamp{width:92px;height:92px;top:-18px;right:-6px}
+ .tier{column-gap:14px;padding:16px 16px 18px}.tier .dd{width:52px;height:52px}.tier:nth-child(3) .dd{width:60px;height:60px}.tier:nth-child(5) .dd{width:70px;height:70px}
+ .req b{font-size:clamp(34px,12vw,46px)}.tier .t{white-space:nowrap;font-size:clamp(21px,7.4vw,27px)}
+}
+/* 300 px and under (Galaxy Fold cover screen): smaller still, and the logo stands in for the Home tab so the other four tabs stay readable */
+@media (max-width:300px){
+ .nav .logo{height:28px}.nav .xl button,.nav .xl i{width:32px}.nav .xl i{transform:translateX(calc(var(--v,0)*32px))}
+ .tabs a[href="#home"]{display:none}.tabs a[href="#home"]+a::before{display:none}
+ .rstamp{width:84px;height:84px;top:-22px;right:-10px}
 }
 </style>
 </head>
@@ -1600,7 +1631,9 @@ const revealInView=()=>$$(SEL).forEach(e=>{const r=e.getBoundingClientRect();if(
 function watch(){$$(SEL).forEach(e=>io?io.observe(e):onIn(e));}
 /* tabs: a hand-drawn ring circles the section being read */
 const SEC=['home','menu','story','club','kiosks'];let curSec='';
-function ring(redraw){const a=$('#tabs a[aria-current]'),r=$('#tabs .ring');if(!a)return;r.style.setProperty('--x',(a.offsetLeft-4)+'px');r.style.setProperty('--w',(a.offsetWidth+8)+'px');
+function ring(redraw){const a=$('#tabs a[aria-current]'),r=$('#tabs .ring');if(!a)return;
+ /* a tab hidden on a very narrow screen (Home, under 300 px) gets no ring rather than a stray arc at the edge */
+ r.style.opacity=a.offsetWidth?'':'0';r.style.setProperty('--x',(a.offsetLeft-4)+'px');r.style.setProperty('--w',(a.offsetWidth+8)+'px');
  if(redraw&&!reduce){r.classList.remove('go');void r.offsetWidth;r.classList.add('go');}}
 function spy(){const y=innerHeight*.35;let id='home';SEC.forEach(k=>{const e=document.getElementById(k);if(e&&e.getBoundingClientRect().top<=y)id=k;});
  if(id===curSec)return;curSec=id;$$('#tabs a').forEach(a=>{if(a.getAttribute('href')==='#'+id)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current');});ring(true);}
@@ -1654,7 +1687,7 @@ function barCovers(){if(!barp.hidden)return false;const r=bar.getBoundingClientR
   if(el.closest('#bar'))continue;const t=el.closest('a,button,input,select,textarea,[role=button]');
   if(t&&!t.closest('#bar')&&t.getBoundingClientRect().width<innerWidth*.7)return true;}}
  return false;}
-function barAside(){const y=scrollY,h=document.documentElement.scrollHeight-innerHeight,phone=innerWidth<=640||innerHeight<=500;
+function barAside(){const y=scrollY,h=document.documentElement.scrollHeight-innerHeight,phone=innerWidth<=860||innerHeight<=500;
  if(barCovers()){bar.classList.add('aside');barY=y;clearTimeout(barT);return;}
  if(!phone||!barp.hidden||y<innerHeight*.5||y>h-160){bar.classList.remove('aside');barY=y;return;}
  if(y>barY+8)bar.classList.add('aside');else if(y<barY-8)bar.classList.remove('aside');barY=y;
